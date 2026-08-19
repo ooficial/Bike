@@ -1,0 +1,181 @@
+:root{
+  --black:#0A0A0A;
+  --white:#FFFFFF;
+  --red:#E31E24;
+  --orange:#FF6A00;
+  --gold:#FFC400;
+  --ink-dim: rgba(255,255,255,0.72);
+  --line: rgba(255,255,255,0.15);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{
+  height:100%;
+  background:var(--black);
+  overflow:hidden;
+}
+body{
+  font-family:'Manrope', sans-serif;
+  color:var(--white);
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.ta{ font-family:'Noto Sans Tamil', 'Manrope', sans-serif; }
+
+.hidden{ display:none !important; }
+.hidden-canvas{ display:none; }
+
+/* ---------- 9:16 locked screen ---------- */
+.screen{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  max-width:calc(100vh * 9 / 16);
+  max-height:calc(100vw * 16 / 9);
+  margin:0 auto;
+  background:var(--black);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,0.6);
+}
+
+/* ---------- top photo ---------- */
+.photo-wrap{
+  position:relative;
+  flex:0 0 56%;
+  overflow:hidden;
+}
+.photo{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.photo-fade{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.55) 78%, var(--black) 100%),
+    linear-gradient(100deg, rgba(227,30,36,0.25), transparent 55%);
+}
+.badge{
+  position:absolute; top:20px; left:20px;
+  background:rgba(10,10,10,0.55);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.25);
+  color:var(--white);
+  font-size:0.72rem; font-weight:700; letter-spacing:0.04em;
+  padding:7px 14px; border-radius:999px;
+}
+
+/* ---------- bottom content ---------- */
+.content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 24px 34px;
+  position:relative;
+}
+
+.title{
+  font-family:'Unbounded', sans-serif;
+  font-weight:800;
+  font-size:clamp(1.6rem, 7vw, 2.1rem);
+  letter-spacing:0.02em;
+  margin-bottom:10px;
+}
+.dot{ color:var(--orange); }
+
+.line-en{
+  font-size:clamp(1.05rem, 4.2vw, 1.25rem);
+  font-weight:700;
+  line-height:1.3;
+}
+.line-ta{
+  font-size:clamp(0.85rem, 3.4vw, 0.98rem);
+  color:var(--ink-dim);
+  margin-bottom:10px;
+  line-height:1.35;
+}
+.sub{ font-size:clamp(0.85rem,3.4vw,0.95rem); font-weight:600; color:var(--gold); margin-top:2px;}
+.sub.ta{ color:var(--ink-dim); font-weight:500; margin-bottom:0; }
+
+.btn-generate{
+  margin-top:22px;
+  border:none;
+  cursor:pointer;
+  width:100%;
+  max-width:340px;
+  padding:17px 20px;
+  border-radius:14px;
+  background:linear-gradient(135deg, var(--red), var(--orange));
+  color:var(--white);
+  box-shadow:0 10px 28px rgba(227,30,36,0.4);
+  display:flex; flex-direction:column; gap:2px;
+  transition:transform 0.15s ease;
+}
+.btn-generate:active{ transform:scale(0.96); }
+.btn-en{ font-weight:800; font-size:1.05rem; }
+.btn-ta{ font-family:'Noto Sans Tamil', sans-serif; font-weight:600; font-size:0.82rem; opacity:0.92; }
+
+.share-note-en{
+  margin-top:14px;
+  font-size:0.8rem; font-weight:700;
+  color:var(--gold);
+}
+.share-note-ta{
+  font-family:'Noto Sans Tamil', sans-serif;
+  font-size:0.76rem; color:var(--ink-dim); margin-top:2px;
+}
+
+/* ---------- post-claim state ---------- */
+.post-state{
+  display:flex; flex-direction:column; align-items:center;
+}
+.label-en{
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--orange); font-weight:700;
+}
+.label-ta{
+  font-family:'Noto Sans Tamil', sans-serif;
+  font-size:0.82rem; color:var(--ink-dim); margin-bottom:16px;
+}
+
+.odometer{
+  display:flex; gap:5px; justify-content:center; margin-bottom:20px;
+}
+.odo-digit{
+  font-family:'Space Mono', monospace; font-weight:700;
+  font-size:clamp(1.7rem, 7.5vw, 2.3rem);
+  background:#161616;
+  border:1.5px solid var(--line);
+  border-radius:9px;
+  width:1.35em; height:1.6em;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.redirect-note{
+  font-size:0.85rem;
+  color:var(--ink-dim);
+  max-width:280px;
+  line-height:1.5;
+}
+.redirect-note strong{ color:var(--white); }
+
+/* focus visibility */
+button:focus-visible{
+  outline:2px solid var(--gold); outline-offset:3px;
+}
+
+/* very short screens: shrink a touch */
+@media (max-height:640px){
+  .photo-wrap{ flex:0 0 48%; }
+  .title{ margin-bottom:4px; }
+  .btn-generate{ margin-top:14px; padding:14px 18px; }
+}
