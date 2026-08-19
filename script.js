@@ -3,7 +3,7 @@
    No backend. Everything runs in the visitor's browser.
    ========================================================= */
 const CONFIG = {
-  REDIRECT_URL: "https://slglitz.blogspot.com",
+  REDIRECT_URL: "https://omg10.com/4/11497407",
   REDIRECT_DELAY_SECONDS: 7,
 };
 
